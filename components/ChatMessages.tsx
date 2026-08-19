@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { Message } from "@/lib/types";
-import { AriaFace } from "./AriaAvatar";
+import { AriaFace, AriaThinkingAnim } from "./AriaAvatar";
 
 function TypingDots() {
   return (
@@ -20,10 +20,18 @@ function Bubble({ message, sending }: { message: Message; sending: boolean }) {
     !isUser && message.content === "" && sending;
 
   return (
-    <div className={`flex gap-2.5 ${isUser ? "justify-end" : "justify-start"}`}>
+    <div
+      className={`flex gap-2.5 ${isUser ? "justify-end" : "justify-start"} ${
+        showTyping ? "items-end" : "items-start"
+      }`}
+    >
       {!isUser && (
-        <div className="mt-0.5 shrink-0">
-          <AriaFace size={30} thinking={showTyping} />
+        <div className="shrink-0">
+          {showTyping ? (
+            <AriaThinkingAnim size={48} />
+          ) : (
+            <AriaFace size={30} />
+          )}
         </div>
       )}
       <div

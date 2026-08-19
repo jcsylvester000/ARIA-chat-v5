@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
+/*
+  Aria V5 — design tokens
+  Emerald/forest accent (Grid brand feel) on a clean neutral base.
+  Supports light + dark.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f7f5;
+  --surface: #ffffff;
+  --surface-muted: #f0f2ef;
+  --foreground: #14181a;
+  --muted: #6b7280;
+  --border: #e3e6e1;
+  --accent: #12805c;
+  --accent-hover: #0d6a4c;
+  --accent-soft: #e6f4ee;
+  --accent-contrast: #ffffff;
+  --danger: #b42318;
+  --user-bubble: #12805c;
+  --user-bubble-text: #ffffff;
+  --bot-bubble: #ffffff;
+  --bot-bubble-text: #14181a;
+}
+
+.dark {
+  --background: #0b1211;
+  --surface: #121b19;
+  --surface-muted: #16211f;
+  --foreground: #e8ede9;
+  --muted: #93a29b;
+  --border: #223330;
+  --accent: #2fb789;
+  --accent-hover: #35c795;
+  --accent-soft: #16302a;
+  --accent-contrast: #06110d;
+  --danger: #f97066;
+  --user-bubble: #2fb789;
+  --user-bubble-text: #06110d;
+  --bot-bubble: #16211f;
+  --bot-bubble-text: #e8ede9;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-danger: var(--danger);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Thin, unobtrusive scrollbars */
+.aria-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.aria-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.aria-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+/* Typing dots */
+@keyframes aria-bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+.aria-dot {
+  animation: aria-bounce 1.2s infinite ease-in-out;
+}
+.aria-dot:nth-child(2) { animation-delay: 0.15s; }
+.aria-dot:nth-child(3) { animation-delay: 0.3s; }
+
+/* Widget pop-in */
+@keyframes aria-pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.aria-pop {
+  animation: aria-pop 0.18s ease-out;
 }

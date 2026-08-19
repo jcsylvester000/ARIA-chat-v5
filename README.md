@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aria V5
 
-## Getting Started
+A customized AI chat application for **Grid** — built with Next.js (App Router),
+React, and TypeScript. Aria connects to a [getCody](https://meetcody.ai) bot and
+saves every conversation, per user, to a Neon Postgres database.
 
-First, run the development server:
+It ships in two forms:
+
+- **Fullscreen chat window** — `/chat`, with a conversation-history sidebar.
+- **Floating chat widget** — a launcher bubble that expands into a compact chat
+  panel. See it in context on the public demo page at `/demo`.
+
+## What Aria talks about
+
+Philippine retail market strategy and leasing/risk planning, Valenzuela City
+labor-market and workforce intelligence, small-business e-commerce operations,
+training foundations for digital roles, and Grid's strategic real-estate topics.
+
+## Features
+
+- Email + password sign up / sign in (bcrypt hashing, JWT httpOnly cookie session)
+- Streaming replies (word-by-word) proxied from getCody's SSE stream
+- Per-user conversation storage in Neon Postgres — conversations are private to
+  each account and never shared
+- getCody conversation memory: each saved conversation maps to a getCody
+  `conversation_id`, so the bot keeps context within a session
+- Light / dark theme
+
+## Tech stack
+
+- Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4
+- `@neondatabase/serverless` (Postgres over HTTP — serverless friendly)
+- `bcryptjs` (password hashing) · `jose` (JWT sessions)
+
+## Getting started (local)
 
 ```bash
+npm install
+cp .env.example .env.local   # then fill in your values
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 — you'll be sent to the sign-in page. Create an
+account, and you'll land in the fullscreen chat. The database tables are created
+automatically on first request.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable        | Description                                            |
+| --------------- | ------------------------------------------------------ |
+| `DATABASE_URL`  | Neon Postgres pooled connection string                 |
+| `CODY_API_KEY`  | getCody API key (Bearer token)                         |
+| `CODY_BOT_ID`   | getCody bot id                                         |
+| `AUTH_SECRET`   | Random string used to sign session cookies (`openssl rand -hex 32`) |
 
-## Learn More
+## Deploying to Netlify
 
-To learn more about Next.js, take a look at the following resources:
+1. Push this repository to GitHub.
+2. In Netlify, **Add new site → Import from GitHub** and pick the repo.
+3. Netlify auto-detects Next.js (`netlify.toml` + `@netlify/plugin-nextjs`).
+4. Add the four environment variables above under **Site settings → Environment
+   variables**.
+5. Deploy.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Data model
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `users` — id, email (unique), password_hash, created_at
+- `conversations` — id, user_id, cody_conversation_id, title, timestamps
+- `messages` — id, conversation_id, role (`user` | `assistant`), content, created_at
 
-## Deploy on Vercel
+## Project layout
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+app/
+  api/
+    auth/{register,login,logout,me}/route.ts   # auth endpoints
+    conversations/route.ts                     # list / create
+    conversations/[id]/route.ts                # messages / delete
+    chat/route.ts                              # streaming send (SSE proxy)
+  chat/page.tsx                                # fullscreen chat (protected)
+  demo/page.tsx                                # public host page w/ widget
+  login/ register/                             # auth pages
+lib/
+  db.ts        # Neon client + schema bootstrap
+  auth.ts      # hashing, JWT, session cookie
+  cody.ts      # getCody API wrapper + SSE parsing
+  useAriaChat.ts  # shared client chat hook
+components/    # UI (chat window, widget, sidebar, composer, …)
+middleware.ts # route protection
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> **Security note:** the development getCody key and Neon connection string were
+> provided for building this first phase and should be **rotated** before going
+> to production. Never commit real secrets — `.env.local` is gitignored.

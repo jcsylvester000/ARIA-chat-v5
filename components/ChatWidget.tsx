@@ -44,8 +44,10 @@ export function ChatWidget() {
                 A
               </span>
               <div className="leading-tight">
-                <div className="text-sm font-semibold">Aria V5</div>
-                <div className="text-[11px] opacity-80">Grid assistant</div>
+                <div className="font-heading text-[15px]">Aria V5</div>
+                <div className="font-secondary text-[12px] opacity-85">
+                  Grid assistant
+                </div>
               </div>
             </div>
             <div className="flex items-center gap-1">

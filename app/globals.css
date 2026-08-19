@@ -1,44 +1,52 @@
 @import "tailwindcss";
 
 /*
-  Aria V5 — design tokens
-  Emerald/forest accent (Grid brand feel) on a clean neutral base.
-  Supports light + dark.
+  Aria V5 — Grid brand design tokens
+  Palette: Nile Blue #1C335E · Muesli #BE8562 · Midnight #0E192F ·
+           White #FFFFFF · Deep Code #141545 · Burly Wood #E2B985 ·
+           Iron #D2D2D2 · Black #000000
+  Type:    Cantata One (headings) · Poppins (body) · Judson (secondary)
 */
 :root {
-  --background: #f6f7f5;
+  --background: #f3f4f6;
   --surface: #ffffff;
-  --surface-muted: #f0f2ef;
-  --foreground: #14181a;
-  --muted: #6b7280;
-  --border: #e3e6e1;
-  --accent: #12805c;
-  --accent-hover: #0d6a4c;
-  --accent-soft: #e6f4ee;
+  --surface-muted: #eef0f3;
+  --foreground: #0e192f; /* Midnight */
+  --muted: #5c6577;
+  --border: #d2d2d2; /* Iron */
+  --accent: #1c335e; /* Nile Blue */
+  --accent-hover: #16294b;
+  --accent-soft: #e9edf4;
   --accent-contrast: #ffffff;
+  --secondary: #be8562; /* Muesli */
+  --secondary-soft: #f6ece3;
+  --secondary-contrast: #ffffff;
   --danger: #b42318;
-  --user-bubble: #12805c;
+  --user-bubble: #1c335e;
   --user-bubble-text: #ffffff;
   --bot-bubble: #ffffff;
-  --bot-bubble-text: #14181a;
+  --bot-bubble-text: #0e192f;
 }
 
 .dark {
-  --background: #0b1211;
-  --surface: #121b19;
-  --surface-muted: #16211f;
-  --foreground: #e8ede9;
-  --muted: #93a29b;
-  --border: #223330;
-  --accent: #2fb789;
-  --accent-hover: #35c795;
-  --accent-soft: #16302a;
-  --accent-contrast: #06110d;
+  --background: #0e192f; /* Midnight */
+  --surface: #16223c;
+  --surface-muted: #1b2842;
+  --foreground: #f2f4f8;
+  --muted: #9aa5ba;
+  --border: #2a3a58;
+  --accent: #6f8fc9; /* lightened Nile Blue for contrast on navy */
+  --accent-hover: #85a1d6;
+  --accent-soft: #1f2f50;
+  --accent-contrast: #0b1224;
+  --secondary: #e2b985; /* Burly Wood */
+  --secondary-soft: #2a2417;
+  --secondary-contrast: #0e192f;
   --danger: #f97066;
-  --user-bubble: #2fb789;
-  --user-bubble-text: #06110d;
-  --bot-bubble: #16211f;
-  --bot-bubble-text: #e8ede9;
+  --user-bubble: #6f8fc9;
+  --user-bubble-text: #0b1224;
+  --bot-bubble: #16223c;
+  --bot-bubble-text: #f2f4f8;
 }
 
 @theme inline {
@@ -52,9 +60,13 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
   --color-accent-contrast: var(--accent-contrast);
+  --color-secondary: var(--secondary);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-contrast: var(--secondary-contrast);
   --color-danger: var(--danger);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+  --font-secondary: var(--font-secondary);
 }
 
 html,
@@ -65,8 +77,22 @@ body {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Cantata One for headings and the brand wordmark */
+h1,
+h2,
+h3,
+.font-heading {
+  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+}
+
+/* Judson for secondary / editorial accents */
+.font-secondary {
+  font-family: var(--font-secondary), Georgia, serif;
 }
 
 /* Thin, unobtrusive scrollbars */

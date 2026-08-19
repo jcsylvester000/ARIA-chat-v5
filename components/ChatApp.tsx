@@ -44,7 +44,7 @@ export function ChatApp({ userEmail }: { userEmail: string }) {
         <header className="flex items-center justify-between border-b border-border bg-surface px-4 py-3">
           <div className="flex items-center gap-2.5 md:hidden">
             <AriaMark size={28} />
-            <span className="text-sm font-semibold">Aria V5</span>
+            <span className="font-heading text-[16px]">Aria V5</span>
           </div>
           <div className="hidden text-sm font-medium text-foreground md:block">
             {chat.activeId

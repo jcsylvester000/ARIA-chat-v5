@@ -7,10 +7,12 @@ export function Composer({
   onSend,
   disabled,
   placeholder = "Ask Aria anything…",
+  tone = "accent",
 }: {
   onSend: (text: string) => void;
   disabled?: boolean;
   placeholder?: string;
+  tone?: "accent" | "secondary";
 }) {
   const [value, setValue] = useState("");
   const taRef = useRef<HTMLTextAreaElement>(null);
@@ -52,7 +54,11 @@ export function Composer({
         onClick={submit}
         disabled={disabled || !value.trim()}
         aria-label="Send message"
-        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent text-[color:var(--accent-contrast)] transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40"
+        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition disabled:cursor-not-allowed disabled:opacity-40 ${
+          tone === "secondary"
+            ? "bg-[color:var(--secondary)] text-[color:var(--secondary-contrast)] hover:brightness-95"
+            : "bg-accent text-[color:var(--accent-contrast)] hover:bg-accent-hover"
+        }`}
       >
         <SendIcon />
       </button>

@@ -3,13 +3,20 @@
 import type { AriaChat } from "@/lib/useAriaChat";
 import { ChatMessages } from "./ChatMessages";
 import { Composer } from "./Composer";
-import { AriaMark } from "./Brand";
+import { AriaGreeting } from "./AriaAvatar";
+import { GridLogo } from "./GridLogo";
+import { AskAriaTitle } from "./AskAriaTitle";
+import { TopicPicker } from "./TopicPicker";
 import { CloseIcon, ExpandIcon, PlusIcon } from "./icons";
 
+const EXAMPLES = [
+  "What is the zonal valuation in Valenzuela City?",
+  "Ano ang magandang gawing negosyo sa Valenzuela?",
+];
+
 /**
- * The compact chat panel used inside the floating widget — both on the public
- * demo page and in the in-app "widget mode" on /chat. Assumes the user is
- * authenticated (the caller handles the signed-out case).
+ * Compact chat panel used inside the floating widget (demo page and in-app
+ * widget mode). Assumes the user is authenticated.
  */
 export function WidgetPanel({
   chat,
@@ -21,31 +28,21 @@ export function WidgetPanel({
   onClose: () => void;
 }) {
   return (
-    <div className="aria-pop flex h-[560px] max-h-[80vh] w-[380px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-2xl">
-      {/* Header */}
+    <div className="aria-pop flex h-[600px] max-h-[82vh] w-[390px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-2xl">
+      {/* Header — Nile Blue with GRID mark + ARIA */}
       <div
-        className="flex items-center justify-between px-4 py-3 text-[color:var(--accent-contrast)]"
-        style={{
-          background:
-            "linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%)",
-        }}
+        className="flex items-center justify-between px-4 py-3 text-white"
+        style={{ background: "#1C335E" }}
       >
-        <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20 text-sm font-semibold">
-            A
-          </span>
-          <div className="leading-tight">
-            <div className="font-heading text-[15px]">Aria V5</div>
-            <div className="font-secondary text-[12px] opacity-85">
-              Grid assistant
-            </div>
-          </div>
+        <div className="flex items-center gap-2.5">
+          <GridLogo size={34} />
+          <span className="font-heading text-[20px] tracking-wide">ARIA</span>
         </div>
         <div className="flex items-center gap-1">
           <button
             onClick={chat.newConversation}
             aria-label="New conversation"
-            className="rounded-md p-1.5 transition hover:bg-white/20"
+            className="rounded-md p-1.5 transition hover:bg-white/15"
           >
             <PlusIcon />
           </button>
@@ -54,7 +51,7 @@ export function WidgetPanel({
               onClick={onExpand}
               aria-label="Expand to fullscreen"
               title="Expand to fullscreen"
-              className="rounded-md p-1.5 transition hover:bg-white/20"
+              className="rounded-md p-1.5 transition hover:bg-white/15"
             >
               <ExpandIcon />
             </button>
@@ -62,31 +59,40 @@ export function WidgetPanel({
           <button
             onClick={onClose}
             aria-label="Close chat"
-            className="rounded-md p-1.5 transition hover:bg-white/20"
+            className="rounded-md p-1.5 transition hover:bg-white/15"
           >
             <CloseIcon />
           </button>
         </div>
       </div>
 
-      {/* Messages */}
+      {/* Body */}
       <div className="aria-scroll flex-1 overflow-y-auto px-3.5 py-4">
-        <ChatMessages
-          messages={chat.messages}
-          sending={chat.sending}
-          emptyHint={
-            <div className="max-w-[260px]">
-              <div className="mb-3 flex justify-center">
-                <AriaMark size={40} />
-              </div>
-              <p className="text-sm font-medium">How can Aria help today?</p>
-              <p className="mt-1 text-xs text-muted">
-                Ask about Philippine retail, real estate, leasing, or workforce
-                intelligence.
+        {chat.messages.length === 0 ? (
+          <div className="flex flex-col items-center">
+            <AriaGreeting height={132} />
+            <AskAriaTitle className="mt-2 px-1 text-center text-[15px]" />
+            <div className="mt-3 flex w-full flex-col items-center gap-1.5">
+              {EXAMPLES.map((ex) => (
+                <button
+                  key={ex}
+                  onClick={() => chat.sendMessage(ex)}
+                  className="text-center text-[13px] text-[color:var(--secondary)] transition hover:underline"
+                >
+                  {ex}
+                </button>
+              ))}
+              <p className="mt-0.5 text-center text-[12px] text-muted">
+                You may ask ARIA anything about real estate in the Philippines.
               </p>
             </div>
-          }
-        />
+            <div className="mt-4 w-full">
+              <TopicPicker onSend={chat.sendMessage} compact />
+            </div>
+          </div>
+        ) : (
+          <ChatMessages messages={chat.messages} sending={chat.sending} />
+        )}
       </div>
 
       {/* Composer */}
@@ -99,7 +105,8 @@ export function WidgetPanel({
         <Composer
           onSend={chat.sendMessage}
           disabled={chat.sending}
-          placeholder="Write to Aria…"
+          placeholder="Type your message…"
+          tone="secondary"
         />
       </div>
     </div>

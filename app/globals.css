@@ -127,3 +127,28 @@ h3,
 .aria-pop {
   animation: aria-pop 0.18s ease-out;
 }
+
+/* Avatar idle float */
+@keyframes aria-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.aria-float {
+  animation: aria-float 4s ease-in-out infinite;
+}
+
+/* Gentle fade/slide-in for topic panels */
+@keyframes aria-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.aria-fade-in {
+  animation: aria-fade-in 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aria-float,
+  .aria-dot,
+  .aria-pop,
+  .aria-fade-in { animation: none; }
+}

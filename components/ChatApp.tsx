@@ -7,14 +7,10 @@ import { ChatMessages } from "./ChatMessages";
 import { Composer } from "./Composer";
 import { ThemeToggle } from "./ThemeToggle";
 import { AriaMark } from "./Brand";
+import { AriaGreeting } from "./AriaAvatar";
+import { AskAriaTitle } from "./AskAriaTitle";
+import { TopicPicker } from "./TopicPicker";
 import { CollapseIcon, LogoutIcon } from "./icons";
-
-const SUGGESTIONS = [
-  "What retail leasing strategies work best in the Philippines?",
-  "Summarize the Valenzuela City labor market and skills demand.",
-  "What technical skills do small-business e-commerce roles need?",
-  "How should I plan upfront costs and risk for a new lease?",
-];
 
 export function ChatApp({
   userEmail,
@@ -92,28 +88,17 @@ export function ChatApp({
               messages={chat.messages}
               sending={chat.sending}
               emptyHint={
-                <div className="mx-auto max-w-lg">
-                  <div className="mb-4 flex justify-center">
-                    <AriaMark size={52} />
+                <div className="mx-auto max-w-xl">
+                  <div className="flex justify-center">
+                    <AriaGreeting height={200} />
                   </div>
-                  <h2 className="text-xl font-semibold">
-                    Hi{userEmail ? `, ${userEmail.split("@")[0]}` : ""} 👋
-                  </h2>
-                  <p className="mt-1.5 text-sm text-muted">
-                    I&apos;m Aria — your Grid assistant for Philippine retail,
-                    real estate, and workforce intelligence. Ask me anything, or
-                    start with one of these:
+                  <p className="mt-1 text-sm text-muted">
+                    Hi{userEmail ? `, ${userEmail.split("@")[0]}` : ""} — I&apos;m
+                    Aria, your Grid assistant.
                   </p>
-                  <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {SUGGESTIONS.map((s) => (
-                      <button
-                        key={s}
-                        onClick={() => chat.sendMessage(s)}
-                        className="rounded-xl border border-border bg-surface px-3.5 py-3 text-left text-[13px] text-foreground transition hover:border-accent/50 hover:bg-surface-muted"
-                      >
-                        {s}
-                      </button>
-                    ))}
+                  <AskAriaTitle className="mt-1 text-lg sm:text-xl" />
+                  <div className="mt-6 text-left">
+                    <TopicPicker onSend={chat.sendMessage} />
                   </div>
                 </div>
               }

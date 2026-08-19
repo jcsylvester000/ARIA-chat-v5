@@ -1,13 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useAriaChat } from "@/lib/useAriaChat";
+import type { AriaChat } from "@/lib/useAriaChat";
 import { Sidebar } from "./Sidebar";
 import { ChatMessages } from "./ChatMessages";
 import { Composer } from "./Composer";
 import { ThemeToggle } from "./ThemeToggle";
 import { AriaMark } from "./Brand";
-import { LogoutIcon } from "./icons";
+import { CollapseIcon, LogoutIcon } from "./icons";
 
 const SUGGESTIONS = [
   "What retail leasing strategies work best in the Philippines?",
@@ -16,9 +16,16 @@ const SUGGESTIONS = [
   "How should I plan upfront costs and risk for a new lease?",
 ];
 
-export function ChatApp({ userEmail }: { userEmail: string }) {
+export function ChatApp({
+  userEmail,
+  chat,
+  onSwitchToWidget,
+}: {
+  userEmail: string;
+  chat: AriaChat;
+  onSwitchToWidget?: () => void;
+}) {
   const router = useRouter();
-  const chat = useAriaChat();
 
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -56,6 +63,17 @@ export function ChatApp({ userEmail }: { userEmail: string }) {
             <span className="hidden text-xs text-muted sm:block">
               {userEmail}
             </span>
+            {onSwitchToWidget && (
+              <button
+                onClick={onSwitchToWidget}
+                aria-label="Switch to widget view"
+                title="Switch to widget view"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium text-muted transition hover:text-foreground hover:bg-surface-muted"
+              >
+                <CollapseIcon />
+                <span className="hidden sm:inline">Widget view</span>
+              </button>
+            )}
             <ThemeToggle />
             <button
               onClick={logout}

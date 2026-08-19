@@ -202,3 +202,5 @@ export function useAriaChat() {
     sendMessage,
   };
 }
+
+export type AriaChat = ReturnType<typeof useAriaChat>;

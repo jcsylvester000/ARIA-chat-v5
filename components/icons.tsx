@@ -108,6 +108,21 @@ export function MoonIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+export function CollapseIcon(props: SVGProps<SVGSVGElement>) {
+  // Collapse fullscreen -> floating widget (arrows pointing inward)
+  return (
+    <svg viewBox="0 0 24 24" fill="none" width={18} height={18} {...props}>
+      <path
+        d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"
+        stroke="currentColor"
+        strokeWidth={1.6}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function LogoutIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="none" width={18} height={18} {...props}>
